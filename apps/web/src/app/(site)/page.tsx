@@ -1,9 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import { BookButton } from "@/components/chrome";
 import { Greeting } from "@/components/greeting";
-import { Icon } from "@/components/icon";
 import { OceanText } from "@/components/ocean-text";
-import { NihoBand, SectionTitle } from "@/components/patterns";
+import { PatternHem } from "@/components/patterns";
 import { ServiceList } from "@/components/service-list";
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
@@ -16,90 +16,77 @@ export const metadata: Metadata = {
     title: "Island Vibez. Clean Cuts. | Ohana Barbershop",
     description:
       "Island-style barbershop in Albany, OR. Haircuts, skin fades, beard trims, and keiki kutz. Book online or call us.",
-    images: ["/large-logo.png"],
+    images: [{ url: "/art/beach-islet.webp", width: 1024, height: 768, alt: "A tree-lined beach facing a green islet across calm water" }],
   },
 };
 
 export default function Home() {
   return (
     <>
-      <section className="bg-kapa wave-edge-bottom relative overflow-hidden">
-        <div className="from-reef/15 absolute inset-0 bg-gradient-to-b to-transparent" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
-          <div>
+      <section className="shop-hero">
+        <figure className="shop-hero-scene">
+          <picture className="shop-hero-image">
+            <source media="(max-width: 640px)" srcSet="/art/beach-islet-mobile.webp" />
+            <Image src="/art/beach-islet.webp" alt="Overhanging branches frame a sandy beach and a green islet across calm blue water." width={1024} height={768} loading="eager" fetchPriority="high" />
+          </picture>
+          <figcaption className="shop-coast-caption">
+            <span>A little piece of home.</span>
+            Spencer grew up in Hauʻula, on Oʻahu’s North Shore.
+          </figcaption>
+        </figure>
+        <div aria-hidden="true" className="shop-hero-band"><span /></div>
+        <div className="shop-hero-inner mx-auto max-w-6xl px-5">
+          <div className="shop-hero-copy">
             <Greeting />
-            <h1 className="font-display mt-3 text-7xl leading-[0.9] tracking-wide lg:text-8xl">
+            <h1 className="shop-headline">
               <OceanText>Island Vibez.</OceanText>
-              <br />
-              <span className="shine-text">
-                Clean Cuts.
-                {[
-                  ["8%", "10%", "0.4s"],
-                  ["45%", "-5%", "1.3s"],
-                  ["80%", "20%", "2.1s"],
-                  ["65%", "75%", "2.8s"],
-                ].map(([left, top, delay]) => (
-                  <span key={left} aria-hidden className="sparkle" style={{ left, top, animationDelay: delay }} />
-                ))}
-              </span>
+              <span className="shop-signature gold-lettering">Clean Cuts.</span>
             </h1>
-            <p className="text-bone/70 mt-5 max-w-sm">Traditional barbering. Everyone&apos;s ohana.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p className="shop-hero-description">Traditional barbering in Albany, Oregon.<br />Everyone&apos;s ohana.</p>
+            <div className="mt-7 flex flex-wrap items-center gap-6">
               <BookButton />
-              <Link
-                href="/services"
-                className="border-bone/30 hover:border-reef font-display rounded-md border px-6 py-3 text-xl tracking-widest"
-              >
-                Prices
+              <Link href="/services" className="shop-text-link">
+                Services &amp; prices <span aria-hidden="true">↗</span>
               </Link>
             </div>
           </div>
-          <div className="relative mx-auto w-64 md:w-80">
-            {/* <Icon name="turtle" className="bg-current text-reef/10 absolute -inset-12 h-[calc(100%+6rem)] w-[calc(100%+6rem)]" /> */}
-            <link rel="preload" as="image" href="/large-logo.png" fetchPriority="high" />
-            <img src="/large-logo.png" alt="Ohana Barbershop logo" width={1071} height={1070} className="relative" fetchPriority="high" decoding="async" />
+        </div>
+      </section>
+      <PatternHem motif="wave" />
+
+      <div className="lit-slate">
+        <section className="mx-auto max-w-6xl px-5 pt-12 md:pt-16">
+          <div className="shop-menu-heading">
+            <h2 className="gold-lettering font-display text-5xl tracking-wide md:text-6xl">The service menu</h2>
           </div>
-        </div>
-      </section>
+          <ServiceList />
+        </section>
 
-      <section className="mx-auto max-w-4xl px-5 pt-20">
-        <SectionTitle kicker="Menu" title="Services" />
-        <ServiceList />
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 pt-24">
-        <div className="bg-coal grid overflow-hidden rounded-2xl md:grid-cols-3">
-          {[
-            ["Hot Towel", "Every beard trim."],
-            ["Keiki Friendly", "Kids 10 & under."],
-            ["Book Online", "Your chair. Your time."],
-          ].map(([t, d]) => (
-            <div key={t} className="border-lava border-b p-8 md:border-r md:border-b-0 last:border-0">
-              <NihoBand className="text-ember mb-4 !w-12" />
-              <p className="font-display text-3xl tracking-wide">{t}</p>
-              <p className="text-sand text-sm">{d}</p>
+        <section className="shop-welcome mx-auto mt-16 max-w-6xl px-5 md:mt-20">
+          <div className="shop-welcome-inner">
+            <Image src="/art/ohana-mark.webp" alt="Ohana Barbershop" width={230} height={230} className="shop-welcome-logo" />
+            <div>
+              <h2 className="font-display text-5xl tracking-wide">Come Relax. <span className="gold-lettering">Hang Loose.</span></h2>
+              <dl className="shop-perks">
+                {[
+                  ["Hot Towel", "Every beard trim."],
+                  ["Keiki Friendly", "Kids 10 & under."],
+                  ["Book Online", "Your chair. Your time."],
+                ].map(([t, d]) => (
+                  <div key={t}>
+                    <dt className="font-display text-2xl tracking-wide">{t}</dt>
+                    <dd className="text-sand text-sm">{d}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="flex flex-wrap items-center gap-6">
+                <BookButton />
+                <a href={site.instagram} target="_blank" rel="noreferrer" className="shop-text-link">@ohana_barber541 <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 pt-24 text-center">
-        <Icon name="surf" className="bg-current text-sand mb-4 h-14 w-24" />
-        <p className="font-display text-5xl tracking-wide md:text-6xl">
-          Come Relax. <span className="text-reef">Hang Loose.</span>
-        </p>
-        <div className="mt-8 flex justify-center gap-3">
-          <BookButton />
-          <a
-            href={site.instagram}
-            target="_blank"
-            rel="noreferrer"
-            className="border-bone/30 hover:border-reef font-display rounded-md border px-6 py-3 text-xl tracking-widest"
-          >
-            @ohana_barber541
-          </a>
-        </div>
-      </section>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

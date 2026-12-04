@@ -1,6 +1,34 @@
 import { expect, test } from "@playwright/test";
 import { mockOwner } from "./owner-fixture";
 
+test("owner chooses a week, books from another tab and lands on the saved appointment", async ({ page }) => {
+  const { today } = await mockOwner(page);
+  await page.goto("/owner");
+  const calendar = page.getByRole("region", { name: "Choose schedule day" });
+  const dateInput = calendar.getByLabel("Schedule date");
+  await calendar.getByRole("button", { name: "Next week" }).click();
+  await expect(dateInput).toHaveValue(today.plus({ days: 7 }).toISODate()!);
+  await calendar.getByRole("button", { name: "Today", exact: true }).click();
+  await expect(dateInput).toHaveValue(today.toISODate()!);
+  const monday = today.plus({ weeks: 2 }).startOf("week");
+  await dateInput.fill(monday.toISODate()!);
+  const tuesday = monday.plus({ days: 1 });
+  await calendar.getByRole("button", { name: tuesday.toFormat("cccc, LLL d") }).click();
+  await expect(page.getByRole("heading", { name: "Your day is clear." })).toBeVisible();
+  const nav = page.getByRole("navigation", { name: "Shop navigation" });
+  await nav.getByRole("button", { name: "Customers", exact: true }).click();
+  await nav.getByRole("button", { name: "Book a cut" }).click();
+  await expect(page.getByLabel("Visit date")).toHaveValue(tuesday.toISODate()!);
+  await page.getByRole("button", { name: /Kai Morgan.*Choose/ }).click();
+  await page.getByRole("button", { name: "Next day" }).click();
+  await page.getByRole("button", { name: "9:30 AM", exact: true }).click();
+  const save = page.getByRole("button", { name: "Book this cut" });
+  await expect(save).toBeInViewport();
+  await save.click();
+  await expect(dateInput).toHaveValue(tuesday.plus({ days: 1 }).toISODate()!);
+  await expect(page.getByRole("button", { name: /Kai Morgan/ })).toBeFocused();
+});
+
 test("barber signs in and books a new customer with touch-friendly controls", async ({ page }, testInfo) => {
   const { state } = await mockOwner(page, false);
   const errors: string[] = [];

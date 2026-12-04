@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Inter } from "next/font/google";
 import { Footer, Header, MobileBookBar } from "@/components/chrome";
 import { site } from "@/lib/site";
 import { getCMS } from "@/lib/cms";
 import { DemoBanner } from "@/components/demo-banner";
 import "../globals.css";
+import "./site.css";
 
-const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -46,11 +44,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     itemOffered: { "@type": "Service", name: s.name },
   })) };
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${bebas.variable} ${inter.variable}`}>
-      <body className="pb-20 md:pb-0" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body className="shop-site pb-20 md:pb-0" suppressHydrationWarning>
         <Header />
         <DemoBanner />
-        <main>{children}</main>
+        <main className="lit-slate">{children}</main>
         <Footer />
         <MobileBookBar />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />

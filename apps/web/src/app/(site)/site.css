@@ -1,0 +1,356 @@
+.shop-site {
+  --color-ink: #0d0f10;
+  --color-coal: #191b1d;
+  --color-lava: #403c34;
+  --color-bone: #f8f2e7;
+  --color-sand: #d4c9b7;
+  --gold: #d3b680;
+  --gold-rule: #806b48;
+  --gold-fill: #c7a66d;
+  /* A translucent ink wash lets a little grain show through the decorative prints. */
+  --gold-print: linear-gradient(#b99a68df 0 0),
+    url("/art/brushed-gold.webp") center / 14rem auto repeat #b99a68;
+  --color-reef: var(--gold);
+  --color-ember: var(--gold);
+  --font-display: "BebasKai", Impact, sans-serif;
+  --font-sans: "ZTNature", system-ui, sans-serif;
+  --font-ocean: "Verve", Georgia, serif;
+  color-scheme: dark;
+  background: radial-gradient(ellipse 85% 48rem at 73% 11rem, #46332112, #080b1059 65%, #06080c94),
+    linear-gradient(125deg, #080b0ebe, #11131599 62%, #080a0cd1), var(--slate-surface);
+}
+.gold-lettering { color: var(--gold); }
+
+.shop-header, .shop-footer {
+  background: linear-gradient(110deg, #121313ee, #090a0bf5 43%, #141311ed), var(--slate-surface);
+  border-bottom: 1px solid var(--gold-rule);
+}
+.shop-wordmark {
+  font: 1.65rem/.95 "Verve", Georgia, serif;
+  letter-spacing: .035em;
+}
+.shop-wordmark small {
+  display: block;
+  margin-top: .32rem;
+  font: 500 .58rem/1 var(--font-sans);
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .27em;
+}
+.shop-nav-link, .shop-text-link {
+  font-size: .78rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.shop-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.shop-nav-link:hover, .shop-text-link:hover { color: var(--gold); }
+.shop-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .4em;
+  text-decoration-color: #8c795e;
+}
+.shop-text-link span { color: var(--gold); }
+.shop-book, .shop-secondary {
+  min-height: 46px;
+  padding: .65rem 1.65rem;
+  border: 1px solid var(--gold-rule);
+  border-radius: .22rem;
+  font: 1.2rem/1 var(--font-display);
+  letter-spacing: .09em;
+}
+.shop-book, .shop-site .booking-primary {
+  color: #211709;
+  background: var(--gold-fill);
+  border: 1px solid var(--gold-fill);
+}
+.shop-book:is(:hover, :focus-visible), .shop-site .booking-primary:is(:hover, :focus-visible):not(:disabled) {
+  background: #ddc394;
+  border-color: #ddc394;
+}
+.shop-book-small { min-height: 42px; padding: .55rem 1.2rem; font-size: 1.05rem; }
+
+.shop-hero { position: relative; isolation: isolate; overflow: hidden; background: #191716; }
+.shop-hero-scene { position: absolute; inset: 0; z-index: -1; }
+.shop-hero-image { display: block; height: 100%; }
+@media (min-width: 641px) {
+  .shop-hero-image {
+    width: 80%;
+    mask-image: linear-gradient(to right, black 73%, transparent);
+  }
+}
+.shop-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 38% 53%;
+}
+.shop-hero::before {
+  content: "";
+  position: absolute;
+  top: .65rem;
+  left: -6rem;
+  width: clamp(12rem, 21vw, 20rem);
+  height: clamp(2.15rem, 3.8vw, 3.8rem);
+  transform: rotate(-43deg);
+  background: var(--gold-print);
+  mask: url("/art/diamond-band.png") center / auto 100% repeat-x;
+  pointer-events: none;
+}
+.shop-hero-band {
+  position: absolute;
+  right: -8.5rem;
+  bottom: 1.5rem;
+  width: 31rem;
+  padding-block: 4px;
+  transform: rotate(-43deg);
+  border-block: 1px solid var(--gold-rule);
+  background: #181817;
+  pointer-events: none;
+}
+.shop-hero-band span {
+  display: block;
+  height: 3.7rem;
+  background: var(--gold-print);
+  mask: url("/art/chevron-band.png") center / auto 100% repeat-x;
+}
+.shop-hero-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 29%, #10141869 45%, #090d11ce 57%, #080b0ee0 76%),
+    linear-gradient(0deg, #080c10d4, transparent 33%);
+}
+.shop-coast-caption {
+  position: absolute;
+  z-index: 1;
+  bottom: 1.65rem;
+  left: max(1.25rem, calc((100% - 69.5rem) / 2));
+  border-left: 2px solid var(--gold);
+  padding-left: .8rem;
+  color: #f5edde;
+  font: 500 .81rem/1.45 var(--font-sans);
+  text-shadow: 0 1px 5px #080a0c;
+}
+.shop-coast-caption span {
+  display: block;
+  margin-bottom: .15rem;
+  font: 1.4rem/1.2 Georgia, serif;
+}
+.shop-hero-inner { display: flex; align-items: center; min-height: clamp(29rem, 36vw, 38rem); padding-block: 3.8rem; }
+.shop-hero-copy { position: relative; margin-left: auto; width: min(43%, 30rem); }
+.shop-headline {
+  margin: 1.5rem 0 0;
+  font-size: clamp(3.7rem, 6.2vw, 6.5rem);
+  line-height: 1.03;
+  font-weight: 400;
+}
+.shop-signature {
+  display: block;
+  width: fit-content;
+  padding-right: .12em;
+  margin: -.06em 0 0 .06em;
+  font: 1.22em/1 "Thesignature", cursive;
+}
+.shop-mahalo {
+  width: fit-content;
+  margin: -.12em 0 .13em;
+  padding: .08em .13em .02em 0;
+  font: 3.7rem/1 "Thesignature", cursive;
+}
+.shop-hero-description { margin-top: 1.1rem; font-size: 1.02rem; line-height: 1.55; color: #ede7dc; }
+
+.shop-family-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.shop-family-frame { padding: .55rem; border: 1px solid var(--gold-rule); background: var(--color-ink); }
+.shop-family-image { position: relative; aspect-ratio: 4 / 3; }
+.shop-family-coast { object-fit: cover; }
+.shop-family-portrait { object-fit: contain; }
+.shop-family-frame figcaption { padding: .8rem .35rem .2rem; font-size: .85rem; color: var(--color-sand); }
+.shop-family-copy p { margin-top: 1rem; max-width: 47ch; line-height: 1.7; color: var(--color-sand); }
+
+/* Source prints: D-283 (leaves), E-51 (chevrons), E-98 (diamonds),
+   E-215 (flowers), E-248 (waves) and E-336 (striped triangles). */
+.leaf-print {
+  background: var(--gold-print);
+  mask: url("/art/leaf-print.png") center / contain no-repeat;
+}
+.shop-pattern-hem {
+  --hem-print: url("/art/diamond-band.png");
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  height: 2.65rem;
+  background: linear-gradient(#0c0e10d6, #111211db), var(--slate-surface);
+  border-block: 1px solid var(--gold-rule);
+}
+.hem-wave { --hem-print: url("/art/wave-band.png"); }
+.shop-pattern-hem::before, .shop-pattern-hem::after {
+  content: "";
+  flex: 1;
+  height: 1.55rem;
+  background: var(--gold-print);
+  mask: var(--hem-print) right center / auto 100% repeat-x;
+}
+.shop-pattern-hem::after { transform: scaleX(-1); }
+.hem-wave::before, .hem-wave::after { height: 1.05rem; }
+.triangle-band {
+  background: var(--gold-print);
+  mask: url("/art/striped-triangle.png") left center / auto 100% repeat-x;
+}
+.flower-stamp {
+  display: inline-block;
+  width: 2rem;
+  aspect-ratio: 10 / 9;
+  background: var(--gold-print);
+  mask: url("/art/flower-stamp.png") center / contain no-repeat;
+}
+.title-flourish { display: flex; align-items: center; gap: .45rem; }
+.title-flourish .flower-stamp { width: 1rem; }
+.title-flourish::after { content: ""; width: 2rem; height: 1px; background: var(--gold-rule); }
+.services-heading, .shop-menu-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  margin-bottom: 1.7rem;
+}
+.services-heading > div { margin-bottom: 0; }
+.services-heading::before, .shop-menu-heading::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 4px;
+  border-block: 1px solid var(--gold-rule);
+  opacity: .65;
+}
+.services-heading::after, .shop-menu-heading::after {
+  content: "";
+  order: 2;
+  flex: none;
+  width: clamp(12rem, 25vw, 20rem);
+  aspect-ratio: 2.5;
+  background: url("/art/hibiscus-shears.webp") center / contain no-repeat;
+  filter: saturate(.55) brightness(.92);
+}
+.shop-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  border: 1px solid var(--gold-rule);
+  background: linear-gradient(112deg, #17191b9c, #201e1b82);
+  box-shadow: 0 8px 24px #0004;
+}
+.shop-menu > li { min-width: 0; outline: 1px solid #62553e80; outline-offset: -1px; }
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .95rem;
+  height: 100%;
+  padding: 1.4rem 1.2rem 1rem;
+  background: linear-gradient(165deg, #24252248, #0c101494);
+}
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: .4rem .4rem auto auto;
+  width: 3.25rem;
+  height: 2.25rem;
+  background: var(--gold-print);
+  mask: url("/art/diamond-band.png") right top / auto 100% repeat-x;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  opacity: .55;
+  pointer-events: none;
+}
+.service-card:hover, .service-card:focus-visible {
+  background: linear-gradient(145deg, #53432c8c, #181a1ccc);
+}
+.service-card:focus-visible { position: relative; z-index: 1; }
+.service-mark {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 1px solid var(--gold-rule);
+  border-radius: 50%;
+  color: var(--gold);
+}
+.service-mark svg { width: 67%; height: 67%; }
+.service-mark .flower-stamp { width: 55%; background: currentColor; }
+.service-card:is(:hover, :focus-visible) .service-mark { border-color: currentColor; }
+.service-details p + p { margin-top: .25rem; }
+.service-meta { display: flex; align-items: baseline; gap: .65rem; margin-top: auto; padding-top: .45rem; }
+.shop-welcome-inner {
+  display: grid;
+  grid-template-columns: minmax(130px, 230px) 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border-block: 1px solid var(--gold-rule);
+  background: linear-gradient(115deg, #191a18a3, #101214c4 42%, #0a0c10e0), var(--slate-surface);
+}
+.shop-welcome-logo { width: 100%; height: auto; }
+.shop-perks { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1.3rem 0 1.65rem; }
+.shop-site .ohana-panel {
+  background: linear-gradient(120deg, #171b1dcf, #0e1114e8), var(--slate-surface);
+}
+.shop-site :is(.day-choice, .service-choice).is-selected { background: #302a20; }
+.shop-site .booking-error { color: #ffd9cb; border-color: #c78573; background: #382725; }
+
+@media (min-width: 641px) and (max-width: 1000px) {
+  .shop-hero-copy { width: 50%; }
+  .shop-headline { font-size: clamp(3.15rem, 6.1vw, 3.8rem); }
+  .shop-hero-band { width: 17rem; right: -8rem; bottom: -.65rem; }
+  .shop-hero-band span { height: 2.5rem; }
+}
+@media (max-width: 767px) {
+  .shop-nav-link { font-size: .66rem; letter-spacing: .06em; }
+  .shop-welcome-inner { grid-template-columns: 1fr; }
+  .shop-welcome-logo { width: 6rem; }
+  .shop-family-story { grid-template-columns: 1fr; gap: 1.65rem; }
+  .shop-family-image { aspect-ratio: 3 / 2; }
+}
+@media (max-width: 640px) {
+  .shop-hero::before { width: 12.5rem; left: -4.25rem; top: .35rem; }
+  .shop-hero-scene { position: relative; z-index: -1; height: clamp(13rem, 55vw, 20rem); }
+  .shop-hero-image img { object-position: 42% 52%; }
+  .shop-coast-caption { bottom: .9rem; font-size: .75rem; }
+  .shop-coast-caption span { font-size: 1.2rem; }
+  .shop-hero-inner { min-height: 0; padding-block: 1.55rem 2rem; }
+  .shop-hero-copy { margin: 0; width: 100%; }
+  .shop-hero-band { right: -12rem; bottom: 0; }
+  .shop-hero-band span { height: 1.75rem; }
+  .shop-hero-scene::after { background: linear-gradient(0deg, #0c0f13da, transparent 48%); }
+  .shop-headline { font-size: clamp(2.85rem, 12vw, 4.8rem); }
+  .shop-menu { grid-template-columns: 1fr; }
+  .service-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .85rem; padding: 1rem; }
+  .service-mark { width: 2.65rem; height: 2.65rem; }
+  .service-meta { flex-direction: column; align-items: flex-end; gap: 0; margin: 0; padding: 0; }
+  .service-card::after { inset: .15rem .15rem auto auto; width: 1.1rem; height: .8rem; opacity: .55; }
+  .services-heading, .shop-menu-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(5.25rem, 27vw, 10rem);
+    gap: .6rem;
+  }
+  .services-heading::before, .shop-menu-heading::before { display: none; }
+  .services-heading::after, .shop-menu-heading::after { width: 100%; }
+  .services-heading h1, .shop-menu-heading h2 { font-size: clamp(2rem, 8.8vw, 2.75rem); }
+  .shop-pattern-hem { height: 2.15rem; gap: .5rem; }
+  .shop-pattern-hem .flower-stamp { width: 1.5rem; }
+}
+
+@media (forced-colors: active) {
+  .gold-lettering { color: CanvasText; }
+  .shop-book, .shop-site .booking-primary, .service-mark { border-color: ButtonText; }
+}

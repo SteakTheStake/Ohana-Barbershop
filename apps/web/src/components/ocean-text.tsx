@@ -17,11 +17,11 @@ void main(){
   float h = q.y + w;
   float bands = sin(h * 18. - t * 1.2) * .5 + .5;
   float foam = smoothstep(.85, 1., sin((q.x + q.y * .6) * 22. + sin(q.y * 9. + t) * 2. - t * 2.5));
-  vec3 deep = vec3(.03, .33, .40);
-  vec3 reef = vec3(.18, .65, .60);
+  vec3 deep = vec3(.87, .81, .72);
+  vec3 reef = vec3(1., .97, .9);
   vec3 col = mix(reef, deep, smoothstep(.2, 1., uv.y + w));
-  col = mix(col, vec3(.55, .9, .85), bands * .25);
-  col += foam * .35;
+  col = mix(col, vec3(1., .96, .85), bands * .18);
+  col += foam * .035;
   gl_FragColor = vec4(col * a, a);
 }`;
 

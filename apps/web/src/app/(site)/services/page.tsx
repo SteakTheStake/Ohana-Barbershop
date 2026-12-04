@@ -17,8 +17,10 @@ export const metadata: Metadata = {
 
 export default function Services() {
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-16">
-      <SectionTitle as="h1" kicker="Menu" title="Services & Prices" />
+    <section className="mx-auto max-w-6xl px-5 pt-16">
+      <div className="services-heading">
+        <SectionTitle as="h1" kicker="Menu" title="Services & Prices" />
+      </div>
       <ServiceList />
       <p className="text-sand mt-6 text-sm">Tap a service to book.</p>
       <BookButton className="mt-8" />

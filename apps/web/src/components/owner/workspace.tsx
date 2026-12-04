@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ownerAPI, OwnerSessionExpired, ownerToday } from "@/lib/owner-client";
 import type { OwnerBlock, OwnerCustomer, OwnerDay, OwnerService, OwnerVisit } from "@/lib/owner-types";
 import { OwnerLogin } from "./login";
-import { Schedule } from "./schedule";
+import { focusScheduleVisit, Schedule } from "./schedule";
 import { Customers } from "./customers";
 import { Shop, ServiceForm } from "./shop";
 import { BookingForm } from "./booking-form";
@@ -23,6 +24,7 @@ export function OwnerWorkspace() {
   const [date, setDate] = useState(ownerToday);
   const [data, setData] = useState<OwnerDay | null>(null);
   const [loadedDate, setLoadedDate] = useState("");
+  const [savedVisit, setSavedVisit] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [refresh, setRefresh] = useState(0);
   const [panel, setPanel] = useState<Panel | null>(null);
@@ -110,8 +112,13 @@ export function OwnerWorkspace() {
     if (busy || dirty && !window.confirm("Leave this form without saving?")) return;
     setDirty(false); setPanel(null);
   }
-  function saved(text: string, newDate?: string) {
+  useEffect(() => {
+    if (!savedVisit || view !== "schedule" || loadedDate !== date || loading) return;
+    if (focusScheduleVisit(savedVisit)) setSavedVisit(null);
+  }, [savedVisit, view, date, loadedDate, data, loading]);
+  function saved(text: string, newDate?: string, appointmentId?: number) {
     setDirty(false); setShopDirty(false); setPanel(null); setMessage(text); setError("");
+    setSavedVisit(appointmentId ?? null);
     if (newDate) { setDate(newDate); setView("schedule"); }
     setRefresh((n) => n + 1);
   }
@@ -140,20 +147,22 @@ export function OwnerWorkspace() {
   const taskProps = { onSaved: saved, onAuthError: authError, onDirty: () => setDirty(true), onBusy: setBusy };
   if (checking) return <main className="studio-loading" role="status">Opening your shop...</main>;
   if (!owner) return <><OwnerLogin onSignedIn={checkSession} message={message} />{error && <div className="studio-login-retry"><p role="alert">{error}</p><button className="studio-button secondary" onClick={checkSession}>Try connecting again</button></div>}</>;
-  return <div className="studio-shell">
-    <header className="studio-header"><a href="/owner" className="studio-brand" aria-label="Ohana My Shop"><Image src="/small-logo.png" width={30} height={30} alt="" /><span>OHANA <small>MY SHOP</small></span></a><div><span className="studio-owner-name">Aloha, {owner.name}</span><button className="studio-button quiet" disabled={busy} onClick={logout}>{demo ? "Lock demo" : "Sign out"}</button></div></header>
+  return <div className="studio-shell lit-slate">
+    <header className="studio-header"><a href="/owner" className="studio-brand" aria-label="Ohana My Shop"><Image src="/art/ohana-mark.webp" width={45} height={45} alt="" /><span>Ohana <small>Owner Studio</small></span></a><div><span className="studio-owner-name">Aloha, {owner.name}</span><button className="studio-button quiet" disabled={busy} onClick={logout}>{demo ? "Lock demo" : "Sign out"}</button></div></header>
     <main className="studio-main">
-      {demo && <div className="studio-notice" role="status"><strong>Private demo / unfinished product</strong><p>Add customers and try appointments freely using fictional details. Changes are shared demo records, not real bookings. SMS and Google Calendar are disabled. <a href="/">View website</a></p></div>}
+      {demo && <details className="studio-notice studio-demo-note"><summary>Private demo · Fictional appointments only</summary><p>This is a shared preview. Use fictional customer details. SMS and Google Calendar are disabled. <Link href="/">View website</Link></p></details>}
       {(!online || refreshFailed || data && now - Date.parse(data.updatedAt) > 180_000) && <div className="studio-notice" role="alert"><strong>{!online ? "You're offline." : "Your schedule may be out of date."}</strong><p>Showing the last loaded schedule. Reconnect and refresh before relying on open times. Unsaved changes are not queued offline.</p></div>}
       {message && <div className="studio-flash" role="status"><StudioIcon name="check" /><span>{message}</span><button className="studio-close" aria-label="Dismiss message" onClick={() => setMessage("")}>X</button></div>}
       {error && <div className="studio-error" role="alert">{error}<button className="studio-button quiet" disabled={loading} onClick={() => setRefresh((n) => n + 1)}>Try again</button></div>}
-      {!data || loadedDate !== date ? <div className="studio-loading" role="status">Getting your schedule ready...</div> : <>
-        {view === "schedule" && <Schedule date={date} data={data} now={now} loading={loading} busy={busy || loading} onDate={setDate} onRefresh={() => setRefresh((n) => n + 1)} onBook={() => open({ kind: "visit" })} onBlock={() => open({ kind: "block" })} onVisit={(visit) => open({ kind: "visit", visit })} onEditBlock={(block) => open({ kind: "block", block })} onStatus={status} onShop={() => setView("shop")} />}
+      {!data ? <div className="studio-loading" role="status">Getting your schedule ready...</div> : <>
+        {view === "schedule" && <Schedule date={date} data={data} ready={loadedDate === date} now={now} loading={loading} busy={busy || loading} onDate={setDate} onRefresh={() => setRefresh((n) => n + 1)} onBlock={() => open({ kind: "block" })} onVisit={(visit) => open({ kind: "visit", visit })} onEditBlock={(block) => open({ kind: "block", block })} onStatus={status} onShop={() => { setView("shop"); window.scrollTo({ top: 0, behavior: "instant" }); }} />}
         {view === "customers" && <Customers refresh={refresh} onEdit={(customer) => open({ kind: "customer", customer })} onBook={(customer) => open({ kind: "visit", customer })} onAuthError={authError} />}
         {view === "shop" && <Shop key={shopVersion} settings={data.settings} services={data.services} onEditService={(service) => open({ kind: "service", service })} onSaved={saved} onDirty={() => setShopDirty(true)} onBusy={setBusy} onAuthError={authError} />}
       </>}
     </main>
-    <nav className="studio-nav" aria-label="Shop navigation">{([{ id: "schedule", label: "Schedule", icon: "calendar" }, { id: "customers", label: "Customers", icon: "people" }, { id: "shop", label: "Shop", icon: "shop" }] as const).map((tab) => <button key={tab.id} disabled={busy} aria-current={view === tab.id ? "page" : undefined} onClick={() => { if (view !== tab.id && discardShop()) { setView(tab.id); setError(""); } }}><StudioIcon name={tab.icon} /><span>{tab.label}</span></button>)}</nav>
+    <nav className="studio-nav" aria-label="Shop navigation">{([{ id: "schedule", label: "Schedule", icon: "calendar" }, { id: "customers", label: "Customers", icon: "people" }, { id: "shop", label: "Shop", icon: "shop" }] as const).map((tab) => <button key={tab.id} disabled={busy} aria-current={view === tab.id ? "page" : undefined} onClick={() => { if (view !== tab.id && discardShop()) { setView(tab.id); setError(""); window.scrollTo({ top: 0, behavior: "instant" }); } }}><StudioIcon name={tab.icon} /><span>{tab.label}</span></button>)}
+      <button className="studio-nav-book" disabled={busy || !data || loadedDate !== date} onClick={() => open({ kind: "visit" })}><StudioIcon name="plus" /><span>Book a cut</span></button>
+    </nav>
     {panel && data && <StudioDialog title={panel.kind === "visit" ? panel.visit ? "Edit visit" : "Book a cut" : panel.kind === "block" ? panel.block ? "Edit blocked time" : "Make time for yourself" : panel.kind === "customer" ? panel.customer ? "Customer details" : "Add to your ohana" : panel.service.name} onClose={close} busy={busy}>
       {panel.kind === "visit" && <BookingForm key={`${panel.visit?.id ?? "new"}-${panel.customer?.id ?? "none"}`} {...taskProps} visit={panel.visit} customer={panel.customer} date={date} services={data.services} onEditCustomer={(customer) => open({ kind: "customer", customer })} onBookAgain={(customer) => open({ kind: "visit", customer })} />}
       {panel.kind === "block" && <BlockForm {...taskProps} block={panel.block} date={date} />}

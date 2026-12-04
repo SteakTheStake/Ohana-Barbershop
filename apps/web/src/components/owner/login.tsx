@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import { FormError, StudioIcon } from "./shared";
 
 export function OwnerLogin({ onSignedIn, message }: { onSignedIn: () => void; message: string }) {
@@ -17,10 +18,10 @@ export function OwnerLogin({ onSignedIn, message }: { onSignedIn: () => void; me
     } catch (error) { setError((error as Error).message); }
     finally { setBusy(false); }
   }
-  return <main className="studio-login">
-    <div className="studio-login-story"><span className="studio-brand">OHANA <small>MY SHOP</small></span><p className="studio-kicker">Less admin. More aloha.</p><h1>Your day.<br /><span>Your chair.</span><br />All right here.</h1><p>Book a cut, take a break, and keep your ohana close. One simple place to run your shop.</p><div className="studio-login-features"><span><StudioIcon name="calendar" />Your daily schedule</span><span><StudioIcon name="people" />Your regulars, remembered</span></div></div>
+  return <main className="studio-login lit-slate">
     <form className="studio-login-card studio-stack" onSubmit={login}>
-      <div><p className="studio-kicker">For the barber</p><h2>Welcome back.</h2><p className="studio-muted">Sign in to take care of your day.</p></div>
+      <span className="studio-brand"><Image src="/art/ohana-mark.webp" width={48} height={48} alt="" /><span>Ohana <small>Owner Studio</small></span></span>
+      <div><h1>Owner sign in</h1><p className="studio-muted">Open your schedule and book appointments.</p></div>
       {message && <p role="status" className="studio-muted">{message}</p>}
       <label className="studio-label">Email<input type="email" className="studio-input" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
       <label className="studio-label">Password<input type="password" className="studio-input" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>

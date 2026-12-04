@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+.shop-site, .studio-body {
+  --slate-surface: image-set(
+    url("/art/charcoal-slate.webp") 1x, url("/art/charcoal-slate@2x.webp") 2x,
+    url("/art/charcoal-slate@3x.webp") 3x
+  ) center top / 416px 416px repeat #17191b;
+}
+.lit-slate { position: relative; isolation: isolate; display: flow-root; }
+.lit-slate::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: min(100%, clamp(34rem, 55vw, 62rem));
+  background: linear-gradient(105deg, #0a0c0e69 10%, #10121440 64%, #17130f61),
+    url("/art/slate-window-light.webp") right top / cover no-repeat;
+  mask-image: linear-gradient(#000 48%, transparent);
+}
+.lit-slate:has(> .shop-hero)::before { display: none; }
+@media (max-width: 640px) {
+  .lit-slate::before {
+    height: min(100%, 34rem);
+    background-image: linear-gradient(105deg, #0b0d1096, #11121464 78%, #17130f70),
+      url("/art/slate-window-light-mobile.webp");
+  }
+}
+@media print { .lit-slate::before { display: none; } }
+
 .demo-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; padding: 12px 20px; background: #214a43; color: #f5eee1; font: 13px/1.5 Verdana, sans-serif; }
 .demo-banner a, .demo-banner button { color: #f5d59b; text-decoration: underline; cursor: pointer; }
 .demo-banner form { margin: 0; }
