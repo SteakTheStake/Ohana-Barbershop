@@ -90,7 +90,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 38% 53%;
+  object-position: 43% 65%;
 }
 .shop-hero::before {
   content: "";
@@ -128,7 +128,7 @@
   background: linear-gradient(90deg, transparent 29%, #10141869 45%, #090d11ce 57%, #080b0ee0 76%),
     linear-gradient(0deg, #080c10d4, transparent 33%);
 }
-.shop-coast-caption {
+.shop-hero-caption {
   position: absolute;
   z-index: 1;
   bottom: 1.65rem;
@@ -139,7 +139,7 @@
   font: 500 .81rem/1.45 var(--font-sans);
   text-shadow: 0 1px 5px #080a0c;
 }
-.shop-coast-caption span {
+.shop-hero-caption span {
   display: block;
   margin-bottom: .15rem;
   font: 1.4rem/1.2 Georgia, serif;
@@ -324,9 +324,8 @@
 @media (max-width: 640px) {
   .shop-hero::before { width: 12.5rem; left: -4.25rem; top: .35rem; }
   .shop-hero-scene { position: relative; z-index: -1; height: clamp(13rem, 55vw, 20rem); }
-  .shop-hero-image img { object-position: 42% 52%; }
-  .shop-coast-caption { bottom: .9rem; font-size: .75rem; }
-  .shop-coast-caption span { font-size: 1.2rem; }
+  .shop-hero-caption { right: 1.25rem; bottom: .9rem; font-size: .75rem; }
+  .shop-hero-caption span { font-size: 1.2rem; }
   .shop-hero-inner { min-height: 0; padding-block: 1.55rem 2rem; }
   .shop-hero-copy { margin: 0; width: 100%; }
   .shop-hero-band { right: -12rem; bottom: 0; }

@@ -8,6 +8,14 @@ import { ServiceList } from "@/components/service-list";
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
 
+// Photo by Mustafa Sheikhmouss on Unsplash: https://unsplash.com/photos/yNb_SF84rJw
+const shopPhoto = {
+  url: "/art/barbershop-chairs.webp",
+  width: 1920,
+  height: 1080,
+  alt: "Black leather barber chairs with gold frames face arched mirrors in a sunlit barbershop.",
+};
+
 export const metadata: Metadata = {
   title: "Island Vibez. Clean Cuts.",
   description:
@@ -16,7 +24,7 @@ export const metadata: Metadata = {
     title: "Island Vibez. Clean Cuts. | Ohana Barbershop",
     description:
       "Island-style barbershop in Albany, OR. Haircuts, skin fades, beard trims, and keiki kutz. Book online or call us.",
-    images: [{ url: "/art/beach-islet.webp", width: 1024, height: 768, alt: "A tree-lined beach facing a green islet across calm water" }],
+    images: [shopPhoto],
   },
 };
 
@@ -26,12 +34,12 @@ export default function Home() {
       <section className="shop-hero">
         <figure className="shop-hero-scene">
           <picture className="shop-hero-image">
-            <source media="(max-width: 640px)" srcSet="/art/beach-islet-mobile.webp" />
-            <Image src="/art/beach-islet.webp" alt="Overhanging branches frame a sandy beach and a green islet across calm blue water." width={1024} height={768} loading="eager" fetchPriority="high" />
+            <source media="(max-width: 640px)" srcSet="/art/barbershop-chairs-mobile.webp" />
+            <Image src={shopPhoto.url} alt={shopPhoto.alt} width={shopPhoto.width} height={shopPhoto.height} loading="eager" fetchPriority="high" />
           </picture>
-          <figcaption className="shop-coast-caption">
-            <span>A little piece of home.</span>
-            Spencer grew up in Hauʻula, on Oʻahu’s North Shore.
+          <figcaption className="shop-hero-caption">
+            <span>Pull up a chair.</span>
+            First haircut or your usual fade, you’re welcome here.
           </figcaption>
         </figure>
         <div aria-hidden="true" className="shop-hero-band"><span /></div>
